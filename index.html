@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise Ulang Tahun Spesial! 💖</title>
+    <style>
+        /* Gaya Dasar */
+        /* Revisi Gaya Dasar */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 20px 0; /* Tambahkan padding atas dan bawah agar konten tidak terlalu mepet */
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Ubah dari center ke flex-start agar container di bagian atas dan bisa di-scroll */
+    min-height: 100vh;
+    color: #333;
+    overflow-x: hidden; /* Sembunyikan scroll horizontal yang tidak perlu */
+    /* Tambahkan overflow-y: scroll; secara implisit karena min-height 100vh */
+}
+
+        .container {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    max-width: 90%;
+    width: 400px;
+    position: relative;
+    z-index: 10;
+    /* TIDAK ADA properti 'height' atau 'max-height' yang membatasi */
+}
+
+        h1 {
+            color: #d81b60;
+            margin-bottom: 20px;
+        }
+
+        /* Gaya Input PIN */
+        #pin-screen {
+            display: block;
+        }
+
+        #pin-input {
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            border: 2px solid #f06292;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.5em;
+            letter-spacing: 5px;
+            box-sizing: border-box;
+        }
+
+        .btn {
+            background-color: #f06292;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s, transform 0.2s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: #d81b60;
+            transform: scale(1.02);
+        }
+
+        /* Gaya Pesan Ulang Tahun */
+        #message-screen {
+            display: none;
+        }
+
+        .message {
+            margin-top: 20px;
+            font-size: 1.2em;
+            line-height: 1.6;
+            color: #4a148c;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .highlight {
+            color: #e91e63;
+            font-weight: bold;
+            display: block;
+            margin: 10px 0;
+            font-size: 1.5em;
+        }
+
+        /* Animasi Hati Berdetak */
+        .heart {
+            color: #e91e63;
+            font-size: 3em;
+            animation: pulse 1s infinite alternate;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        /* Animasi Balon (Menggemaskan & Lucu) */
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            background-color: #f06292;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            opacity: 0.8;
+            animation: float 10s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            width: 2px;
+            height: 40px;
+            background-color: #d81b60;
+            transform: translateX(-50%);
+        }
+
+        /* Posisi Balon Acak */
+        .balloon:nth-child(1) { left: 10%; top: 10%; background-color: #ffee58; animation-duration: 12s; }
+        .balloon:nth-child(2) { right: 15%; top: 5%; background-color: #81c784; animation-duration: 9s; animation-delay: 1s; }
+        .balloon:nth-child(3) { left: 25%; bottom: 5%; background-color: #64b5f6; animation-duration: 15s; animation-delay: 2s; }
+        .balloon:nth-child(4) { right: 5%; bottom: 10%; background-color: #ff8a65; animation-duration: 11s; animation-delay: 3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-50px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsif */
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+            .balloon {
+                width: 40px;
+                height: 55px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+
+    <div class="container">
+
+        <div id="pin-screen">
+            <h1>Haii Mbuubbb! 😙</h1>
+            <p>Klo mau liat isinyaa, masukkin PIN spesial kita yaahhh:</p>
+            <p>cluenya waktu jadian kita🤗</p>
+            <input type="text" id="pin-input" maxlength="4" placeholder="____">
+            <button class="btn" onclick="checkPin()">Buka Kejutan</button>
+            <p id="error-message" style="color: red; margin-top: 10px; display: none;">PIN salah, coba lagi ya!</p>
+        </div>
+
+        <div id="message-screen">
+            <span class="heart">❤️</span>
+            <h1>Selamat Ulang Tahun,Bubuuubbb!</h1>
+            
+            <p class="message">
+                Haduuuhhh sekarang tanggal berapa yaahh??
+                <span class="highlight">Yappss tanggal 28 OKTOBER 2025 yg dimana pacal akuuhh ultaaaahhh YEEEYYYYY🥰🥰🥳🥳</span>
+                Selamat ulang tahun yaaahh bububbb, semoga panjang umur, sehat selaluuu aamiiinn. Semogaaa di hari upgrade umur ini mbub tambah pinter, tambah tobyuutt, dan tumbuh lebih baik lagi okeeyy?? Jangan seling malah² muyuuu, mbub ga kacian ama akuu🥺. Trus tetep ama akuuuhh yaaahh, no no nakal² agiii okeeeyyy
+            <p class="message" style="font-style: italic;">
+                Aku sayang kamu lebih dari kata-kata. Terima kasih sudah menjadi alasan senyumku setiap hari. Mwwahhh! 😘🎂🎁
+            </p>
+
+            <button class="btn" onclick="shareOnWhatsApp()">Balas ini ke WhatsApp</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Tanggal Jadian Kita: 2912
+        const CORRECT_PIN = "2912";
+
+        function checkPin() {
+            const pinInput = document.getElementById('pin-input').value;
+            const errorMessage = document.getElementById('error-message');
+            const pinScreen = document.getElementById('pin-screen');
+            const messageScreen = document.getElementById('message-screen');
+
+            if (pinInput === CORRECT_PIN) {
+                // PIN Benar
+                pinScreen.style.display = 'none';
+                messageScreen.style.display = 'block';
+                errorMessage.style.display = 'none';
+
+                // Tambahkan animasi atau efek tambahan di sini jika mau
+            } else {
+                // PIN Salah
+                errorMessage.style.display = 'block';
+                document.getElementById('pin-input').value = ''; // Kosongkan input
+            }
+        }
+
+        function shareOnWhatsApp() {
+            const birthdayMessage = "Isi Balasan Bubub ke akuu<3"; // %0A adalah kode untuk baris baru di URL
+
+            // Membuat link WhatsApp dengan pesan
+            const whatsappUrl = `whatsapp://send?text=${birthdayMessage}`;
+
+            // Menggunakan window.open agar link terbuka
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+
+</body>
+</html>
